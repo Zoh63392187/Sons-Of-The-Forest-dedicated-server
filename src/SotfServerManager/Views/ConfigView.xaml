@@ -1,0 +1,135 @@
+<UserControl x:Class="SotfServerManager.Views.ConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <WrapPanel Style="{StaticResource Toolbar}">
+                <Button Content="Save" Command="{Binding SaveCommand}" FontWeight="SemiBold" />
+                <Button Content="Reload" Command="{Binding ReloadCommand}" />
+                <Button Content="Show file" Command="{Binding OpenFolderCommand}" />
+            </WrapPanel>
+            <TextBlock Style="{StaticResource Hint}">
+                <Run Text="{Binding ConfigPath, Mode=OneWay}" /> · <Run Text="{Binding Status, Mode=OneWay}" />
+            </TextBlock>
+            <Border Style="{StaticResource Notice}" Visibility="{Binding Host.IsServerActive, Converter={StaticResource BoolToVis}}">
+                <TextBlock TextWrapping="Wrap" Text="The server is running. Changes are saved to the file now but only take effect after a restart." />
+            </Border>
+            <TextBlock Style="{StaticResource Hint}"
+                       Text="These are the settings of the active world. Each world remembers its own settings (see the Worlds tab)." />
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="920" HorizontalAlignment="Left" Margin="0,0,12,0">
+                <GroupBox Header="Server">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Server name" />
+                            <TextBox Text="{Binding ServerName, UpdateSourceTrigger=PropertyChanged}" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Password" />
+                            <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="Leave empty for no password. Stored in plain text in dedicatedserver.cfg." />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Max players (1–8)" />
+                            <TextBox Text="{Binding MaxPlayers, UpdateSourceTrigger=PropertyChanged}" Width="80" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="LAN only" />
+                            <CheckBox IsChecked="{Binding LanOnly}" Content="Only players on the local network can join" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="IP address" />
+                            <TextBox Text="{Binding IpAddress, UpdateSourceTrigger=PropertyChanged}" Width="180" HorizontalAlignment="Left"
+                                     ToolTip="0.0.0.0 = listen on all network cards (normal)." />
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Ports (UDP)">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Game port" />
+                            <TextBox Text="{Binding GamePort, UpdateSourceTrigger=PropertyChanged}" Width="100" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Query port" />
+                            <TextBox Text="{Binding QueryPort, UpdateSourceTrigger=PropertyChanged}" Width="100" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Blob sync port" />
+                            <TextBox Text="{Binding BlobSyncPort, UpdateSourceTrigger=PropertyChanged}" Width="100" HorizontalAlignment="Left" />
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="World and saving">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Save slot" />
+                            <TextBox Text="{Binding SaveSlot, UpdateSourceTrigger=PropertyChanged}" Width="140" HorizontalAlignment="Left"
+                                     ToolTip="Folder number in Saves\DedicatedServer\Multiplayer. Easier: switch world in the Worlds tab." />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Save mode" />
+                            <ComboBox ItemsSource="{Binding SaveModes}" Text="{Binding SaveMode}" IsEditable="True" Width="160" HorizontalAlignment="Left"
+                                      ToolTip="Continue = load the saved world. New = start a new world in the slot (replaces it)." />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Game mode" />
+                            <ComboBox ItemsSource="{Binding GameModes}" Text="{Binding GameMode}" IsEditable="True" Width="160" HorizontalAlignment="Left"
+                                      ToolTip="Used when a new world is created. Custom uses 'Custom game mode settings' below." />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Save interval (seconds)" />
+                            <TextBox Text="{Binding SaveInterval, UpdateSourceTrigger=PropertyChanged}" Width="100" HorizontalAlignment="Left" />
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Performance">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Idle day cycle speed" />
+                            <TextBox Text="{Binding IdleDayCycleSpeed, UpdateSourceTrigger=PropertyChanged}" Width="100" HorizontalAlignment="Left"
+                                     ToolTip="How fast time passes with no players online. 0 = time stops." />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Idle target framerate" />
+                            <TextBox Text="{Binding IdleTargetFramerate, UpdateSourceTrigger=PropertyChanged}" Width="100" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Active target framerate" />
+                            <TextBox Text="{Binding ActiveTargetFramerate, UpdateSourceTrigger=PropertyChanged}" Width="100" HorizontalAlignment="Left" />
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Logging and network test">
+                    <StackPanel>
+                        <CheckBox IsChecked="{Binding LogFilesEnabled}" Content="Write server log files" Margin="0,0,0,6" />
+                        <CheckBox IsChecked="{Binding TimestampLogFilenames}" Content="Timestamp log file names" Margin="0,0,0,6" />
+                        <CheckBox IsChecked="{Binding TimestampLogEntries}" Content="Timestamp log entries" Margin="0,0,0,6" />
+                        <CheckBox IsChecked="{Binding SkipNetworkAccessibilityTest}" Content="Skip the network accessibility test at startup" Margin="0,0,0,6" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Advanced (raw JSON)">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Extra game settings exactly as the server expects them in dedicatedserver.cfg. Leave as { } if unsure." />
+                        <TextBlock Text="Game settings" Margin="0,0,0,2" />
+                        <TextBox Text="{Binding GameSettingsJson, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" AcceptsTab="True"
+                                 FontFamily="Consolas" MinHeight="70" MaxHeight="220" VerticalScrollBarVisibility="Auto"
+                                 VerticalContentAlignment="Top" TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto" Margin="0,0,0,8" />
+                        <TextBlock Text="Custom game mode settings (used when game mode is Custom)" Margin="0,0,0,2" />
+                        <TextBox Text="{Binding CustomGameModeSettingsJson, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" AcceptsTab="True"
+                                 FontFamily="Consolas" MinHeight="70" MaxHeight="220" VerticalScrollBarVisibility="Auto"
+                                 VerticalContentAlignment="Top" TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto" />
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

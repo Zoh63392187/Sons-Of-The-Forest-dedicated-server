@@ -1,0 +1,40 @@
+<UserControl x:Class="SotfServerManager.Views.CrashesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <WrapPanel Style="{StaticResource Toolbar}">
+                <Button Content="Export selected for Claude Code…" Command="{Binding ExportSelectedCommand}" FontWeight="SemiBold"
+                        ToolTip="Save a zip with this crash report, recent logs and the server config (password and Steam IDs removed)." />
+                <Button Content="Export all for Claude Code…" Command="{Binding ExportAllCommand}"
+                        ToolTip="Save a zip with all crash reports, recent logs and the server config. Also works with no crashes (logs only)." />
+                <Button Content="Delete selected" Command="{Binding DeleteCommand}" />
+                <Button Content="Show folder" Command="{Binding OpenFolderCommand}" />
+                <Button Content="Refresh" Command="{Binding RefreshCommand}" />
+            </WrapPanel>
+            <TextBlock Style="{StaticResource Hint}">
+                <Run Text="{Binding CrashDirectory, Mode=OneWay}" />
+                <LineBreak />
+                <Run Text="{Binding Summary, Mode=OneWay}" />
+            </TextBlock>
+        </StackPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" MinHeight="80" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="2*" MinHeight="80" />
+            </Grid.RowDefinitions>
+            <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Time" Binding="{Binding TimeText}" Width="Auto" />
+                    <DataGridTextColumn Header="Type" Binding="{Binding KindText}" Width="Auto" />
+                    <DataGridTextColumn Header="Summary" Binding="{Binding Summary}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <GridSplitter Grid.Row="1" Height="6" HorizontalAlignment="Stretch" Background="Transparent" />
+            <TextBox Grid.Row="2" Text="{Binding Details, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
+                     FontFamily="Consolas" FontSize="12" VerticalContentAlignment="Top"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" />
+        </Grid>
+    </DockPanel>
+</UserControl>

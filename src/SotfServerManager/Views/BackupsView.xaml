@@ -1,0 +1,30 @@
+<UserControl x:Class="SotfServerManager.Views.BackupsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <WrapPanel Style="{StaticResource Toolbar}">
+                <Button Content="Backup now" Command="{Binding Host.BackupNowCommand}" FontWeight="SemiBold" />
+                <Button Content="Restore selected" Command="{Binding RestoreCommand}" />
+                <Button Content="Delete selected" Command="{Binding DeleteCommand}" />
+                <Button Content="Show folder" Command="{Binding OpenFolderCommand}" />
+                <Button Content="Refresh" Command="{Binding RefreshCommand}" />
+            </WrapPanel>
+            <TextBlock Style="{StaticResource Hint}">
+                <Run Text="{Binding BackupDirectory, Mode=OneWay}" />
+                <LineBreak />
+                <Run Text="{Binding Summary, Mode=OneWay}" />
+            </TextBlock>
+            <TextBlock Style="{StaticResource Hint}"
+                       Text="Each backup is a zip of the whole server data folder: all worlds, dedicatedserver.cfg, ownerswhitelist.txt and the world profiles. Automatic backups (interval, on stop, before updates) are set up in Settings." />
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Created" Binding="{Binding CreatedText}" Width="Auto" />
+                <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="Auto" />
+                <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" Width="Auto" />
+                <DataGridTextColumn Header="File" Binding="{Binding FileName}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

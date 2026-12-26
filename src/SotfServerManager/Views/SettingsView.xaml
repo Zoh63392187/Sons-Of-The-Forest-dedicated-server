@@ -1,0 +1,118 @@
+<UserControl x:Class="SotfServerManager.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <WrapPanel Style="{StaticResource Toolbar}">
+                <Button Content="Save" Command="{Binding SaveCommand}" FontWeight="SemiBold" />
+                <Button Content="Undo changes" Command="{Binding RevertCommand}" />
+                <Button Content="Show settings file" Command="{Binding OpenAppDataCommand}" />
+            </WrapPanel>
+            <TextBlock Style="{StaticResource Hint}">
+                <Run Text="Settings of this app (not of the game server). Stored in" />
+                <Run Text="{Binding SettingsFile, Mode=OneWay}" />
+            </TextBlock>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="920" HorizontalAlignment="Left" Margin="0,0,12,0">
+                <GroupBox Header="Folders">
+                    <StackPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Server folder (SonsOfTheForestDS.exe)" />
+                            <Button DockPanel.Dock="Right" Content="Browse…" Command="{Binding BrowseServerDirCommand}" Margin="6,0,0,0" />
+                            <TextBox Text="{Binding Edit.ServerDirectory}" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Server data folder (config and saves)" />
+                            <Button DockPanel.Dock="Right" Content="Browse…" Command="{Binding BrowseUserDataDirCommand}" Margin="6,0,0,0" />
+                            <TextBox Text="{Binding Edit.UserDataDirectory}" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Backup folder" />
+                            <Button DockPanel.Dock="Right" Content="Browse…" Command="{Binding BrowseBackupDirCommand}" Margin="6,0,0,0" />
+                            <TextBox Text="{Binding Edit.BackupDirectory}" />
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Starting and stopping">
+                    <StackPanel>
+                        <CheckBox IsChecked="{Binding Edit.AutoStartServerOnLaunch}" Content="Start the server when this app opens" Margin="0,0,0,6" />
+                        <CheckBox IsChecked="{Binding Edit.VerboseLogging}" Content="Verbose server logging (-verboseLogging)" Margin="0,0,0,6" />
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Extra start arguments" />
+                            <TextBox Text="{Binding Edit.ExtraArguments}" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Stop timeout (seconds)" />
+                            <TextBox Text="{Binding Edit.StopTimeoutSeconds}" Width="80" HorizontalAlignment="Left"
+                                     ToolTip="How long to wait for a clean shutdown before the server is killed." />
+                        </DockPanel>
+                        <CheckBox IsChecked="{Binding Edit.AutoDismissAssertDialogs}" Margin="0,0,0,6"
+                                  Content="Automatically press &quot;Ignore&quot; on Steam &quot;Assert Dialog&quot; popups from the server"
+                                  ToolTip="These popups freeze the server until clicked. Each one is recorded in the Crashes tab." />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Automatic restarts">
+                    <StackPanel>
+                        <CheckBox IsChecked="{Binding Edit.RestartOnCrash}" Content="Restart the server if it crashes" Margin="0,0,0,6" />
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Max crash restarts per 30 min" />
+                            <TextBox Text="{Binding Edit.MaxCrashRestarts}" Width="80" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Wait before restart (seconds)" />
+                            <TextBox Text="{Binding Edit.CrashRestartDelaySeconds}" Width="80" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <CheckBox IsChecked="{Binding Edit.ScheduledRestartEnabled}" Content="Scheduled daily restarts" Margin="0,6,0,6" />
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Restart times (HH:mm, comma-separated)" />
+                            <TextBox Text="{Binding Edit.ScheduledRestartTimes}" Width="220" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <CheckBox IsChecked="{Binding Edit.BackupBeforeScheduledRestart}" Content="Make a backup before a scheduled restart" Margin="0,0,0,6" />
+                        <CheckBox IsChecked="{Binding Edit.UpdateBeforeScheduledRestart}" Content="Update / validate the server during a scheduled restart" Margin="0,0,0,6" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Backups">
+                    <StackPanel>
+                        <CheckBox IsChecked="{Binding Edit.AutoBackupEnabled}" Content="Automatic backups while the server is running" Margin="0,0,0,6" />
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Interval (minutes)" />
+                            <TextBox Text="{Binding Edit.AutoBackupIntervalMinutes}" Width="80" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Keep this many automatic backups" />
+                            <TextBox Text="{Binding Edit.BackupRetentionCount}" Width="80" HorizontalAlignment="Left" />
+                        </DockPanel>
+                        <CheckBox IsChecked="{Binding Edit.BackupOnServerStop}" Content="Make a backup when the server is stopped" Margin="0,0,0,6" />
+                        <CheckBox IsChecked="{Binding Edit.BackupBeforeUpdate}" Content="Make a backup before updating the server" Margin="0,0,0,6" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Discord notifications">
+                    <StackPanel>
+                        <CheckBox IsChecked="{Binding Edit.DiscordEnabled}" Content="Send notifications to Discord" Margin="0,0,0,6" />
+                        <DockPanel Style="{StaticResource FormRow}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="Webhook URL" />
+                            <Button DockPanel.Dock="Right" Content="Send test" Command="{Binding TestDiscordCommand}" Margin="6,0,0,0" />
+                            <TextBox Text="{Binding Edit.DiscordWebhookUrl, UpdateSourceTrigger=PropertyChanged}" />
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="In Discord: channel settings → Integrations → Webhooks → New webhook → Copy webhook URL. Keep the URL private." />
+                        <WrapPanel>
+                            <CheckBox IsChecked="{Binding Edit.NotifyOnStart}" Content="Server started" Margin="0,0,16,6" />
+                            <CheckBox IsChecked="{Binding Edit.NotifyOnStop}" Content="Server stopped" Margin="0,0,16,6" />
+                            <CheckBox IsChecked="{Binding Edit.NotifyOnCrash}" Content="Crash" Margin="0,0,16,6" />
+                            <CheckBox IsChecked="{Binding Edit.NotifyOnUpdate}" Content="Update" Margin="0,0,16,6" />
+                            <CheckBox IsChecked="{Binding Edit.NotifyOnScheduledRestart}" Content="Scheduled restart" Margin="0,0,16,6" />
+                            <CheckBox IsChecked="{Binding Edit.NotifyOnBackupFailure}" Content="Backup failed" Margin="0,0,16,6" />
+                        </WrapPanel>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

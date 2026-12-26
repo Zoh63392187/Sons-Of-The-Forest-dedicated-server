@@ -1,0 +1,60 @@
+<UserControl x:Class="SotfServerManager.Views.NetworkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="920" HorizontalAlignment="Left" Margin="0,0,12,0">
+            <WrapPanel Style="{StaticResource Toolbar}">
+                <Button Content="Refresh" Command="{Binding RefreshCommand}" />
+            </WrapPanel>
+
+            <Border Style="{StaticResource Notice}">
+                <TextBlock Text="{Binding LanOnlyText}" TextWrapping="Wrap" />
+            </Border>
+
+            <GroupBox Header="Addresses">
+                <StackPanel>
+                    <TextBlock Text="This PC on the local network:" FontWeight="SemiBold" Margin="0,0,0,2" />
+                    <ItemsControl ItemsSource="{Binding LocalAddresses}" Margin="0,0,0,8" />
+                    <TextBlock Text="Public internet address:" FontWeight="SemiBold" Margin="0,0,0,2" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Left" Content="Check public IP" Command="{Binding CheckPublicIpCommand}"
+                                ToolTip="Asks api.ipify.org for your public IP address." />
+                        <TextBlock Text="{Binding PublicIp}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,6" />
+                    </DockPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Ports (UDP, from dedicatedserver.cfg)">
+                <DataGrid ItemsSource="{Binding Ports}" IsReadOnly="True" MaxHeight="160">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Port" Binding="{Binding Name}" Width="Auto" />
+                        <DataGridTextColumn Header="Number" Binding="{Binding Port}" Width="Auto" />
+                        <DataGridTextColumn Header="Status on this PC" Binding="{Binding Status}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+
+            <GroupBox Header="Windows Firewall">
+                <StackPanel>
+                    <TextBlock Text="{Binding FirewallStatus}" TextWrapping="Wrap" Margin="0,0,0,6" />
+                    <WrapPanel>
+                        <Button Content="Add / update rule" Command="{Binding AddFirewallRuleCommand}" />
+                        <Button Content="Remove rule" Command="{Binding RemoveFirewallRuleCommand}" />
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="Allows inbound UDP on the three ports above. Windows asks for administrator permission." />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Playing over the internet">
+                <TextBlock Style="{StaticResource Hint}" TextWrapping="Wrap">
+                    <Run Text="1. Turn off 'LAN only' in Server config." /><LineBreak />
+                    <Run Text="2. In your router, forward these UDP ports to this PC's local address:" />
+                    <Run Text="{Binding PortList, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="." /><LineBreak />
+                    <Run Text="3. Add the firewall rule above (or allow the server when Windows asks)." /><LineBreak />
+                    <Run Text="4. Friends find the server by name in the game's multiplayer server list." />
+                </TextBlock>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

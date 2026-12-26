@@ -1,0 +1,19 @@
+# Ignore the whole stock server install (binaries, game data, Steam cache and logs),
+# the published SotfServerManager.exe and the Backups folder.
+# Only our own files are tracked; whitelist them below.
+/*
+
+!/.gitignore
+# CLAUDE.md stays local: it describes the private server setup and this repository is public.
+!/README.md
+!/SotfServerManager.slnx
+!/src/
+
+# App icon extracted from SonsOfTheForestDS.exe (Endnight's asset; recreate locally, see CLAUDE.md)
+src/SotfServerManager/Assets/app.ico
+
+# Build output
+bin/
+obj/
+*.user
+.vs/
