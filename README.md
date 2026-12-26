@@ -95,6 +95,16 @@ The finished `SotfServerManager.exe` is placed in the repository folder.
 
 C#, WPF and .NET 10, with no third-party packages.
 
+## Terms of use
+
+By using this app, you accept that:
+
+- **You use it at your own risk.** It comes without any warranty, and the author isn't liable for lost worlds, downtime or other damage.
+- **You keep your own backups.** The app makes backups, but copy worlds you care about somewhere else too. Companion editing changes your save files.
+- **You are responsible for your server.** That includes open ports, passwords, your players, and following the terms of Steam and Endnight Games.
+
+The code is released under the [MIT License](LICENSE): you may use, change and share it if you keep the copyright notice. The license covers only this app, not Sons Of The Forest, its dedicated server or any of their files.
+
 ---
 
 *Unofficial fan project, not affiliated with or endorsed by Endnight Games. Sons Of The Forest belongs to its owners. No game files are included.*
