@@ -51,19 +51,13 @@ The settings in `dedicatedserver.cfg`, in a normal form.
 
 ## Getting started
 
-You need 64-bit Windows, the **Sons Of The Forest Dedicated Server** (listed under Tools in your Steam library) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) to build the app.
+You need 64-bit Windows and the **Sons Of The Forest Dedicated Server** (listed under Tools in your Steam library).
 
-1. Download or clone this repository.
-2. Build the app from the repository folder:
+1. **[Download SotfServerManager.exe](https://github.com/Zoh63392187/Sons-Of-The-Forest-dedicated-server/releases/latest)** from the latest release.
+2. Put it in your server folder, next to `SonsOfTheForestDS.exe`.
+3. Start it, check the **Server config** tab and press **Start**.
 
-   ```powershell
-   dotnet publish src/SotfServerManager -p:PublishProfile=Root
-   ```
-
-3. Copy the finished `SotfServerManager.exe` from the repository folder into your server folder, next to `SonsOfTheForestDS.exe`.
-4. Start it, check the **Server config** tab and press **Start**.
-
-The result is one self-contained file, so the server PC doesn't need .NET installed.
+It is one self-contained file, so you don't need to install .NET. The app isn't code-signed, so Windows SmartScreen may warn you the first time you open it.
 
 ### Let your friends join
 
@@ -86,6 +80,16 @@ These are the defaults; you can change them under **Server config**. If a port i
 ## Your data
 
 Settings and logs stay on your PC in `%APPDATA%\SotfServerManager`. The app only goes online to update the server through SteamCMD, to look up your public IP when you ask for it, and to send Discord messages if you turn them on.
+
+## Build it yourself
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). Run this from the repository folder:
+
+```powershell
+dotnet publish src/SotfServerManager -p:PublishProfile=Root
+```
+
+The finished `SotfServerManager.exe` is placed in the repository folder.
 
 ## Built with
 
