@@ -8,6 +8,7 @@
 !/README.md
 !/SotfServerManager.slnx
 !/src/
+!/docs/
 
 # App icon extracted from SonsOfTheForestDS.exe (Endnight's asset; recreate locally, see CLAUDE.md)
 src/SotfServerManager/Assets/app.ico
